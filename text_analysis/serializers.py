@@ -5,7 +5,6 @@ from .models import TextAnalysis
 class TextAnalysisSerializer(serializers.ModelSerializer):
 
     feedback_id = serializers.IntegerField(source="feedback.id", read_only=True)
-
     keywords = serializers.SerializerMethodField()
 
     class Meta:

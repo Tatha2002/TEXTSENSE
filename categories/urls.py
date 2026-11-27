@@ -1,8 +1,5 @@
 from django.urls import path
-from .api_views import (
-    CategoryListCreateAPIView,
-    CategoryDetailAPIView,
-)
+from .api_views import (CategoryListCreateAPIView,CategoryDetailAPIView,)
 
 
 urlpatterns = [

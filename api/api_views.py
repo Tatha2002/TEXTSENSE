@@ -1,4 +1,3 @@
-
 from django.contrib.auth import authenticate
 from datetime import datetime, timezone as datetime_timezone
 from rest_framework.views import APIView
@@ -29,10 +28,15 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+# What is as_view()?
+# Our API view is a class, but Django's URL system needs a callable view.
+# as_view() converts the class into a callable view function that Django can execute.
+
 
 class RegisterAPIView(APIView):
+
     def post(self, request):
-        serializer = RegisterSerializer(data=request.data)
+        serializer: RegisterSerializer = RegisterSerializer(data=request.data)
 
         if not serializer.is_valid():
             return Response({"errors": serializer.errors}, status=HTTP_400_BAD_REQUEST)
@@ -54,14 +58,18 @@ class RegisterAPIView(APIView):
 
 class LoginAPIView(APIView):
     def post(self, request):
-        serializer = LoginSerializer(data=request.data)
+        serializer: LoginSerializer = LoginSerializer(data=request.data)
 
         if not serializer.is_valid():
             return Response({"errors": serializer.errors}, status=HTTP_400_BAD_REQUEST)
 
         email_or_phone = serializer.validated_data["email_or_phone"]
+
+        # validated_data contains the data that successfully passed serializer validation.
         password = serializer.validated_data["password"]
 
+        # It calls Django's authentication system to verify the user's credentials.
+        # Since we use a custom User model, our authentication backend determines how email/phone and password are checked.
         user = authenticate(request=request, username=email_or_phone, password=password)
 
         if user is None or not user.is_active:
@@ -92,6 +100,7 @@ class LoginAPIView(APIView):
         }, status=HTTP_200_OK)
 
 
+# only for testing
 class TestAuthAPIView(APIView):
     permission_classes = [IsAuthenticated]  # used only by authenticated users
 
@@ -327,6 +336,7 @@ class ResetPasswordAPIView(APIView):
         reset_token = data["reset_token"]
         new_password = data["new_password"]
 
+        # email__iexact: Performs a case-insensitive email comparison
         user = User.objects.filter(email__iexact=email).first()
 
         if user is None:

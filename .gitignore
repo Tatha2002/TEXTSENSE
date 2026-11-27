@@ -1,0 +1,29 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+TEXTSENSE/.env
+TEXTSENSE/.env.*
+
+# Python cache
+*.pyc
+__pycache__/
+
+# Virtual environments
+venv/
+.venv/
+django_env/
+
+# Django database
+db.sqlite3
+
+# Media files
+media/
+
+# Static files
+staticfiles/
+
+# IDE
+.vscode/
+.idea/

@@ -134,7 +134,6 @@ def get_frequency_distribution(tokens):
     """
 
     frequency = FreqDist(tokens)
-
     return dict(frequency.most_common())
 
 
@@ -170,10 +169,7 @@ def preprocess_text(text):
         # Lemmatize using the grammatical role
         wordnet_pos = get_wordnet_pos(tag)
 
-        lemma = lemmatizer.lemmatize(
-            token,
-            pos=wordnet_pos
-        )
+        lemma = lemmatizer.lemmatize(token,pos=wordnet_pos)
 
         cleaned_tokens.append(lemma)
 

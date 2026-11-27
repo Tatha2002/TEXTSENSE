@@ -3,7 +3,7 @@ from accounts.models import User
 
 
 class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True,min_length=8,trim_whitespace=False)
+    password = serializers.CharField(write_only=True, min_length=8, trim_whitespace=False)
     confirm_password = serializers.CharField(write_only=True,trim_whitespace=False)
 
     class Meta:
@@ -31,7 +31,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 class LoginSerializer(serializers.Serializer):
     email_or_phone = serializers.CharField(label="Email/Phone")
-    password = serializers.CharField(write_only=True,trim_whitespace=False)
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
 
 
 

@@ -14,39 +14,28 @@ from text_analysis.services import analyze_and_save_feedback
 
 
 class FeedbackListAPIView(APIView):
-
     permission_classes = [IsAuthenticated, IsTextSenseAdmin]
 
     def get(self, request):
-
         user = request.user
-
-        is_admin = (
-            user.is_superuser
-            or user.role in ["SUPER_USER", "REACT_ADMIN"]
-        )
+        is_admin = (user.is_superuser or user.role in ["SUPER_USER", "REACT_ADMIN"])
 
         if is_admin:
             feedbacks = Feedback.objects.all()
         else:
             feedbacks = Feedback.objects.filter(user=user)
 
-        feedbacks = feedbacks.select_related(
-            "user", "category"
-        ).order_by("-created_at")
-
-        serializer = FeedbackSerializer(feedbacks, many=True)
+        feedbacks = feedbacks.select_related("user", "category").order_by("-created_at")
+        serializer: FeedbackSerializer = FeedbackSerializer(feedbacks, many=True)
 
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 class FeedbackCreateAPIView(APIView):
-
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
-
-        serializer = FeedbackSerializer(data=request.data)
+        serializer: FeedbackSerializer = FeedbackSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
         # Save feedback first. Status is fixed by the backend.
@@ -75,7 +64,7 @@ class FeedbackCreateAPIView(APIView):
         except Exception:
             analysis_error = True
 
-        response_data = FeedbackSerializer(feedback).data
+        response_data: FeedbackSerializer = FeedbackSerializer(feedback).data
 
         if analysis_error:
             response_data["analysis_message"] = (
@@ -87,7 +76,6 @@ class FeedbackCreateAPIView(APIView):
 
 
 class FeedbackDetailAPIView(APIView):
-
     permission_classes = [IsAuthenticated]
 
     def get_object(self, pk):
@@ -157,7 +145,6 @@ class FeedbackDetailAPIView(APIView):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def delete(self, request, pk):
-
         permission = IsTextSenseAdmin()
 
         if not permission.has_permission(request, self):
@@ -169,12 +156,10 @@ class FeedbackDetailAPIView(APIView):
             return Response({"error": "Feedback not found"}, status=status.HTTP_404_NOT_FOUND)
 
         feedback.delete()
-
         return Response({"message": "Feedback deleted successfully"}, status=status.HTTP_200_OK)
 
 
 class MyFeedbackAPIView(APIView):
-
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
@@ -213,13 +198,10 @@ class MyFeedbackAPIView(APIView):
         )
 
 
-
 class MyFeedbackSummaryAPIView(APIView):
-
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-
         # Get only the logged-in user's feedback
         feedbacks = Feedback.objects.filter(user=request.user)
 

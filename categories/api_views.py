@@ -1,16 +1,10 @@
-
 from django.shortcuts import get_object_or_404
 from django.db.models import ProtectedError
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.status import (
-    HTTP_200_OK,
-    HTTP_201_CREATED,
-    HTTP_400_BAD_REQUEST,
-    HTTP_409_CONFLICT,
-)
+from rest_framework.status import (HTTP_200_OK, HTTP_201_CREATED, HTTP_400_BAD_REQUEST, HTTP_409_CONFLICT)
 
 from .models import Category
 from .serializers import CategorySerializer
@@ -32,7 +26,7 @@ class CategoryListCreateAPIView(APIView):
         else:
             categories = Category.objects.filter(active=True).order_by("name")
 
-        serializer = CategorySerializer(categories, many=True)
+        serializer: CategorySerializer = CategorySerializer(categories, many=True)
 
         return Response(
             {
@@ -44,7 +38,8 @@ class CategoryListCreateAPIView(APIView):
 
     # POST: Create category (Admin only)
     def post(self, request):
-        serializer = CategorySerializer(data=request.data)
+
+        serializer: CategorySerializer = CategorySerializer(data=request.data)
 
         if serializer.is_valid():
             serializer.save()
@@ -56,10 +51,7 @@ class CategoryListCreateAPIView(APIView):
                 status=HTTP_201_CREATED
             )
 
-        return Response(
-            {"errors": serializer.errors},
-            status=HTTP_400_BAD_REQUEST
-        )
+        return Response({"errors": serializer.errors}, status=HTTP_400_BAD_REQUEST)
 
 
 class CategoryDetailAPIView(APIView):
@@ -77,7 +69,7 @@ class CategoryDetailAPIView(APIView):
         else:
             category = get_object_or_404(Category, pk=pk, active=True)
 
-        serializer = CategorySerializer(category)
+        serializer: CategorySerializer = CategorySerializer(category)
 
         return Response(
             {"category": serializer.data},
@@ -107,11 +99,7 @@ class CategoryDetailAPIView(APIView):
     # PATCH: Update selected fields or deactivate category
     def patch(self, request, pk):
         category = get_object_or_404(Category, pk=pk)
-        serializer = CategorySerializer(
-            category,
-            data=request.data,
-            partial=True
-        )
+        serializer = CategorySerializer(category, data=request.data, partial=True)
 
         if serializer.is_valid():
             serializer.save()

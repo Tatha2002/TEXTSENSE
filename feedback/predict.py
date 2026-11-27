@@ -1,6 +1,5 @@
 import os
 import pickle
-
 from functools import lru_cache
 from feedback.preprocessing import preprocess_text
 
@@ -16,7 +15,6 @@ def load_model():
 
 
 def predict_sentiment_details(feedback_text, processed_text=None):
-
     saved_data = load_model()
 
     model = saved_data["model"]
@@ -32,10 +30,7 @@ def predict_sentiment_details(feedback_text, processed_text=None):
 
     probability_details = {
         str(label): round(float(probability) * 100, 2)
-        for label, probability in zip(
-            model.classes_,
-            probabilities
-        )
+        for label, probability in zip(model.classes_, probabilities)
     }
 
     return {

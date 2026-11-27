@@ -1,10 +1,8 @@
-
 from rest_framework import serializers
 from .models import Category
 
 
 class CategorySerializer(serializers.ModelSerializer):
-
     feedback_count = serializers.SerializerMethodField()
 
     class Meta:
