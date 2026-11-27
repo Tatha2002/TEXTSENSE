@@ -26,10 +26,14 @@ SUPPORT_EMAIL = "tathagata.das123tiga@gmail.com"
 
 # Security Configuration
 SECRET_KEY = os.getenv("SECRET_KEY")
+
+print("SECRET_KEY available:", bool(SECRET_KEY))
+print("SECRET_KEY length:", len(SECRET_KEY) if SECRET_KEY else 0)
+
 if not SECRET_KEY:
     raise ValueError("SECRET_KEY is required")
 
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
