@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 import nltk
-nltk.data.path.append('/opt/render/nltk_data')
+nltk.data.path.insert(0, '/opt/render/nltk_data')
 
 
 # Build paths inside the project
