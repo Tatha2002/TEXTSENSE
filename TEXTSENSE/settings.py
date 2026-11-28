@@ -1,7 +1,10 @@
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+
+import nltk
+nltk.data.path.append('/opt/render/nltk_data')
+
 
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,8 +30,8 @@ SUPPORT_EMAIL = "tathagata.das123tiga@gmail.com"
 # Security Configuration
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-print("SECRET_KEY available:", bool(SECRET_KEY))
-print("SECRET_KEY length:", len(SECRET_KEY) if SECRET_KEY else 0)
+# print("SECRET_KEY available:", bool(SECRET_KEY))
+# print("SECRET_KEY length:", len(SECRET_KEY) if SECRET_KEY else 0)
 
 if not SECRET_KEY:
     raise ValueError("SECRET_KEY is required")
