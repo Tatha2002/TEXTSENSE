@@ -2,16 +2,15 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-import nltk
-nltk.data.path.insert(0, '/opt/render/nltk_data')
-
-
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Read .env file (located beside settings.py)
 ENV_FILE = Path(__file__).resolve().parent / ".env"
 load_dotenv(ENV_FILE)
+
+import nltk
+nltk.data.path.insert(0, str(BASE_DIR / 'nltk_data'))
 
 
 # Email Configuration
